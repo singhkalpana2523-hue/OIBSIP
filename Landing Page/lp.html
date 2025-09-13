@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodieGo | Food Delivery App</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: #fff8f0;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Navbar */
+    header {
+      background: #ff5722;
+      padding: 20px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 {
+      font-size: 28px;
+      color: #fff;
+      font-weight: bold;
+    }
+
+    nav a {
+      margin-left: 25px;
+      font-weight: 500;
+      color: #fff;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffe0d0;
+    }
+
+    /* Hero */
+    .hero {
+      height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+        url("https://images.unsplash.com/photo-1600891964599-f61ba0e24092?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+      padding: 20px;
+      color: #fff;
+    }
+
+    .hero h2 {
+      font-size: 52px;
+      margin-bottom: 15px;
+      color: #ffeb3b;
+      animation: fadeDown 1.2s ease;
+    }
+
+    .hero p {
+      font-size: 20px;
+      max-width: 700px;
+      margin-bottom: 25px;
+      animation: fadeUp 1.2s ease;
+    }
+
+    .hero button {
+      background: #ff9800;
+      border: none;
+      padding: 14px 30px;
+      font-size: 18px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .hero button:hover {
+      background: #e68900;
+      transform: scale(1.05);
+    }
+
+    /* Features */
+    section {
+      padding: 60px 40px;
+      text-align: center;
+    }
+
+    section h2 {
+      font-size: 32px;
+      color: #ff5722;
+      margin-bottom: 30px;
+    }
+
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+    }
+
+    .feature {
+      flex: 1;
+      min-width: 250px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 30px 20px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .feature:hover {
+      transform: translateY(-8px);
+    }
+
+    .feature h3 {
+      margin: 15px 0;
+      color: #ff9800;
+    }
+
+    /* Menu Showcase */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .menu-item {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .menu-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: 0.4s;
+    }
+
+    .menu-item h4 {
+      padding: 15px;
+      color: #ff5722;
+    }
+
+    .menu-item:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Download Section */
+    .download {
+      background: #ff5722;
+      color: #fff;
+      padding: 60px 40px;
+      text-align: center;
+      border-radius: 12px;
+      margin: 60px 40px;
+    }
+
+    .download h2 {
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .download button {
+      background: #ffeb3b;
+      border: none;
+      padding: 14px 30px;
+      font-size: 18px;
+      font-weight: 600;
+      border-radius: 8px;
+      margin: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .download button:hover {
+      background: #fdd835;
+      transform: scale(1.05);
+    }
+
+    /* Footer */
+    footer {
+      background: #1a1a1a;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      color: #aaa;
+    }
+
+    /* Animations */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      header { flex-direction: column; }
+      nav { margin-top: 10px; }
+      .hero h2 { font-size: 36px; }
+      .features { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <h1>FoodieGo</h1>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#menu">Menu</a>
+      <a href="#download">Download</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h2>Delicious Food, Delivered Fast</h2>
+    <p>Order your favorite meals anytime, anywhere with FoodieGo. Freshness and flavor at your doorstep.</p>
+    <button>Order Now</button>
+  </section>
+
+  <!-- Features -->
+  <section id="features">
+    <h2>Why Choose FoodieGo?</h2>
+    <div class="features">
+      <div class="feature">
+        <h3>🚀 Fast Delivery</h3>
+        <p>Your food, hot and fresh, delivered within 30 minutes.</p>
+      </div>
+      <div class="feature">
+        <h3>🍔 Wide Variety</h3>
+        <p>From street food to fine dining, all in one app.</p>
+      </div>
+      <div class="feature">
+        <h3>💳 Easy Payments</h3>
+        <p>Secure online payments and COD available.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+<section id="menu">
+  <h2>Popular Dishes</h2>
+  <div class="menu-grid">
+    <div class="menu-item">
+      <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cheese Burger">
+      <h4>Cheese Burger</h4>
+    </div>
+    <div class="menu-item">
+      <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Pizza">
+      <h4>Pepperoni Pizza</h4>
+    </div>
+    <div class="menu-item">
+      <img src="https://images.unsplash.com/photo-1525755662778-989d0524087e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Italian Pasta">
+      <h4>Italian Pasta</h4>
+    </div>
+    <div class="menu-item">
+      <img src="https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Salad">
+      <h4>Fresh Salad</h4>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Download -->
+  <section id="download" class="download">
+    <h2>Download the App</h2>
+    <p>Get FoodieGo on your device and enjoy delicious meals anytime.</p>
+    <button>Download on App Store</button>
+    <button>Get it on Google Play</button>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 FoodieGo | Freshness Delivered</p>
+  </footer>
+</body>
+</html>

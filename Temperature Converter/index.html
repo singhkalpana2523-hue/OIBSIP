@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Temperature Converter</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --accent: #58a6ff;
+      --text: #c9d1d9;
+      --muted: #8b949e;
+      --radius: 12px;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: var(--card);
+      padding: 2rem;
+      border-radius: var(--radius);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 1.5rem;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .field {
+      margin-bottom: 1.2rem;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 0.7rem;
+      border: none;
+      border-radius: var(--radius);
+      background: #0d1117;
+      color: var(--text);
+      font-size: 1rem;
+      outline: 1px solid #21262d;
+      transition: outline 0.2s;
+    }
+    input[type="number"]:focus {
+      outline: 1px solid var(--accent);
+    }
+
+    .options {
+      display: flex;
+      justify-content: space-around;
+      margin: 1rem 0;
+    }
+
+    .options label {
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    button {
+      width: 100%;
+      padding: 0.8rem;
+      border: none;
+      border-radius: var(--radius);
+      background: var(--accent);
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #1f6feb;
+    }
+
+    .result {
+      margin-top: 1.5rem;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    footer {
+      margin-top: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🌡️ Temperature Converter</h1>
+    
+    <!-- Input field -->
+    <div class="field">
+      <label for="tempInput">Enter Temperature</label>
+      <input type="number" id="tempInput" placeholder="e.g. 32" />
+    </div>
+
+    <!-- Unit selection -->
+    <div class="options">
+      <label><input type="radio" name="unit" value="C" checked /> Celsius</label>
+      <label><input type="radio" name="unit" value="F" /> Fahrenheit</label>
+      <label><input type="radio" name="unit" value="K" /> Kelvin</label>
+    </div>
+
+    <!-- Convert button -->
+    <button onclick="convertTemp()">Convert</button>
+
+    <!-- Display area -->
+    <div class="result" id="result">Converted temperature will appear here</div>
+
+    
+  </div>
+
+  <script>
+    function convertTemp() {
+      const tempInput = document.getElementById("tempInput").value;
+      const unit = document.querySelector('input[name="unit"]:checked').value;
+      const resultDiv = document.getElementById("result");
+
+      if (tempInput === "" || isNaN(tempInput)) {
+        resultDiv.textContent = "⚠️ Please enter a valid number!";
+        return;
+      }
+
+      let temp = parseFloat(tempInput);
+      let converted = "";
+
+      if (unit === "C") {
+        let f = (temp * 9/5 + 32).toFixed(2);
+        let k = (temp + 273.15).toFixed(2);
+        converted = `${temp} °C = ${f} °F | ${k} K`;
+      } else if (unit === "F") {
+        let c = ((temp - 32) * 5/9).toFixed(2);
+        let k = (((temp - 32) * 5/9) + 273.15).toFixed(2);
+        converted = `${temp} °F = ${c} °C | ${k} K`;
+      } else if (unit === "K") {
+        let c = (temp - 273.15).toFixed(2);
+        let f = (((temp - 273.15) * 9/5) + 32).toFixed(2);
+        converted = `${temp} K = ${c} °C | ${f} °F`;
+      }
+
+      resultDiv.textContent = converted;
+    }
+  </script>
+</body>
+</html>
